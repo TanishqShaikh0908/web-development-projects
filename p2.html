@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Board</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+  body { margin:0; font-family:'Poppins',sans-serif; background:#f3f4f6; text-align:center; }
+  header { background: linear-gradient(90deg,#4A90E2,#34568B); color:white; padding:20px; font-size:28px; font-weight:600; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+
+ 
+
+  #home-page {
+    height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    background: linear-gradient(to right, #667eea, #764ba2); color:#fff; text-align:center; position:relative;
+    overflow:hidden;
+  }
+  #home-page h1 { font-size:4em; margin:0; animation:fadeInDown 1s ease-in-out; }
+  #home-page p { font-size:1.5em; margin:20px 0; max-width:600px; animation:fadeIn 2s ease-in-out; }
+  #home-page button {
+    padding:15px 35px; font-size:18px; border:none; border-radius:30px; background:#ff6b6b; color:white; cursor:pointer;
+    transition:0.3s; animation:fadeIn 2.5s ease-in-out;
+  }
+  #home-page button:hover { background:#ee5253; transform:scale(1.05); }
+  @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+  @keyframes fadeInDown { from{opacity:0; transform:translateY(-50px);} to{opacity:1; transform:translateY(0);} }
+
+  
+  .scroll-down { position:absolute; bottom:20px; font-size:2em; animation: bounce 2s infinite; cursor:pointer; }
+  @keyframes bounce { 0%,20%,50%,80%,100% { transform:translateY(0);} 40%{transform:translateY(10px);} 60%{transform:translateY(5px);} }
+
+  
+  .categories { display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin:20px auto; max-width:95%; }
+  .category-card { width:150px; height:180px; background:white; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); cursor:pointer; transition:0.3s; text-align:center; padding:10px; }
+  .category-card img { width:100%; height:100px; border-radius:8px; object-fit:cover; }
+  .category-card:hover { transform:scale(1.05); box-shadow:0 6px 15px rgba(0,0,0,0.2); }
+
+  
+  .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:10; }
+  .modal-content { background:white; padding:20px; border-radius:12px; width:90%; max-width:500px; position:relative; }
+  .modal-content input, .modal-content textarea { width:90%; margin:10px auto; padding:10px; font-size:16px; border-radius:8px; border:1px solid #ddd; display:block; }
+  .modal-content button { margin-top:10px; padding:12px 20px; font-size:16px; border:none; border-radius:8px; background:#007BFF; color:white; cursor:pointer; }
+  .modal-content button:hover { background:#0056b3; transform:scale(1.05); }
+  .close { position:absolute; top:10px; right:15px; font-size:22px; font-weight:bold; cursor:pointer; }
+
+
+  .published-blogs { margin:20px auto; max-width:900px; text-align:left; }
+  .blog-post { background:white; padding:15px; margin:15px 0; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+  .blog-post h3 { margin:5px 0; }
+  .blog-post p { margin:5px 0; }
+  .action-buttons { display:flex; justify-content:flex-start; gap:10px; margin-top:10px; flex-wrap:wrap; }
+  .action-buttons button { padding:8px 12px; border-radius:6px; border:none; cursor:pointer; }
+  .like-btn { background:#28a745; color:white; }
+  .delete-btn { background:#dc3545; color:white; }
+  .edit-btn { background:#ffc107; color:black; }
+  .share-btn { background:#007BFF; color:white; }
+
+  @media(max-width:768px){ .categories{flex-direction:column; align-items:center;} }
+</style>
+</head>
+<body>
+
+<header>Blog Board</header>
+
+<!-- Homepage -->
+<section id="home-page">
+  <h1>Welcome to Blog Board!</h1>
+  <p>Explore, write, and share amazing blogs across multiple categories. Let your thoughts shine!</p>
+  <button onclick="scrollToCategories()">Explore Categories</button>
+  <div class="scroll-down" onclick="scrollToCategories()"></div>
+</section>
+
+<!-- Categories -->
+<h2>Select a Category:</h2>
+<div class="categories">
+  <div class="category-card" onclick="openModal('Technology')"><img src="C:\Tanishq\HTML\tech.png"alt="Technology"><p>Technology</p></div>
+  <div class="category-card" onclick="openModal('Health')"><img src="C:\Tanishq\HTML\healthcare.jpg"alt="Healthcare"><p>Health</p></div>
+  <div class="category-card" onclick="openModal('Travel')"><img src="C:\Tanishq\HTML\travel.png" alt="Travel"><p>Travel</p></div>
+  <div class="category-card" onclick="openModal('Food')"><img src="C:\Tanishq\HTML\food.jpg" alt="Food"><p>Food</p></div>
+  <div class="category-card" onclick="openModal('Finance')"><img src="C:\Tanishq\HTML\finance.jpg" alt="Finance"><p>Finance</p></div>
+  <div class="category-card" onclick="openModal('Business')"><img src="C:\Tanishq\HTML\business.jpg" alt="Business"><p>Business</p></div>
+  <div class="category-card" onclick="openModal('Education')"><img src="C:\Tanishq\HTML\education.jpg" alt="Education"><p>Education</p></div>
+  <div class="category-card" onclick="openModal('Fashion')"><img src="C:\Tanishq\HTML\fashion.jpg" alt="Fashion"><p>Fashion</p></div>
+  <div class="category-card" onclick="openModal('Entertainment')"><img src="C:\Tanishq\HTML\entertainment.jpg" alt="Entertainment"><p>Entertainment</p></div>
+  <div class="category-card" onclick="openModal('Photography')"><img src="C:\Tanishq\HTML\photography.jpg" alt="Photography"><p>Photography</p></div>
+  <div class="category-card" onclick="openModal('Home Decor')"><img src="C:\Tanishq\HTML\home decor.jpg" alt="Home Decor"><p>Home Decor</p></div>
+  <div class="category-card" onclick="openModal('Pets and Animal')"><img src="C:\Tanishq\HTML\pet and animal.jpg" alt="Pets"><p>Pets & Animal</p></div>
+  <div class="category-card" onclick="openModal('Gaming')"><img src="C:\Tanishq\HTML\gaming.jpg" alt="Gaming"><p>Gaming</p></div>
+  <div class="category-card" onclick="openModal('Career')"><img src="C:\Tanishq\HTML\career.png" alt="Career"><p>Career</p></div>
+  <div class="category-card" onclick="openModal('Environment')"><img src="C:\Tanishq\HTML\environment.jpg" alt="Environment"><p>Environment</p></div>
+  <div class="category-card" onclick="openModal('Art')"><img src="C:\Tanishq\HTML\art.jpg" alt="Art"><p>Art</p></div>
+  <div class="category-card" onclick="openModal('Philosophy')"><img src="C:\Tanishq\HTML\philosophy.jpg" alt="Philosophy"><p>Philosophy</p></div>
+  <div class="category-card" onclick="openModal('Music')"><img src="C:\Tanishq\HTML\music.jpg" alt="Music"><p>Music</p></div>
+</div>
+
+<!-- Modal for writing blog -->
+<div id="blogModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h3 id="modalCategory"></h3>
+    <input type="text" id="blogTitle" placeholder="Blog Title">
+    <input type="text" id="blogAuthor" placeholder="Author Name">
+    <textarea id="blogContent" placeholder="Write your blog here..."></textarea>
+    <button onclick="publishBlog()">Publish</button>
+  </div>
+</div>
+
+<!-- Published Blogs -->
+<section class="published-blogs">
+  <h2>Published Blogs</h2>
+  <div id="blogList"></div>
+</section>
+
+<script>
+let editingIndex=null, currentCategory="";
+
+function scrollToCategories(){ document.querySelector('.categories').scrollIntoView({behavior:'smooth'}); }
+function openModal(category){ currentCategory=category; document.getElementById('modalCategory').innerText="Writing in: "+category; document.getElementById('blogModal').style.display='flex'; document.getElementById('blogTitle').value=''; document.getElementById('blogAuthor').value=''; document.getElementById('blogContent').value=''; }
+function closeModal(){ document.getElementById('blogModal').style.display='none'; editingIndex=null; }
+function publishBlog(){
+  const title=document.getElementById('blogTitle').value.trim();
+  const author=document.getElementById('blogAuthor').value.trim();
+  const content=document.getElementById('blogContent').value.trim();
+  if(!title||!author||!content){ alert("Fill all fields!"); return; }
+  const blogs=JSON.parse(localStorage.getItem('blogs'))||[];
+  if(editingIndex!==null){ blogs[editingIndex]={...blogs[editingIndex], title, author, content}; }
+  else{ blogs.push({title,author,content,category:currentCategory,likes:0}); }
+  localStorage.setItem('blogs',JSON.stringify(blogs)); displayPublishedBlogs(); closeModal();
+}
+function editBlog(index){ const blogs=JSON.parse(localStorage.getItem('blogs')); const blog=blogs[index]; editingIndex=index; currentCategory=blog.category; document.getElementById('modalCategory').innerText="Editing: "+blog.category; document.getElementById('blogTitle').value=blog.title; document.getElementById('blogAuthor').value=blog.author; document.getElementById('blogContent').value=blog.content; document.getElementById('blogModal').style.display='flex'; }
+function deleteBlog(index){ if(!confirm("Delete this blog?")) return; const blogs=JSON.parse(localStorage.getItem('blogs')); blogs.splice(index,1); localStorage.setItem('blogs',JSON.stringify(blogs)); displayPublishedBlogs(); }
+function likeBlog(index){ const blogs=JSON.parse(localStorage.getItem('blogs')); blogs[index].likes+=1; localStorage.setItem('blogs',JSON.stringify(blogs)); displayPublishedBlogs(); }
+function shareBlog(blog){ const shareText=`Check this blog "${blog.title}" by ${blog.author}:\n\n${blog.content}`; if(navigator.share){ navigator.share({title:blog.title,text:shareText}); } else{ prompt("Copy and share:",shareText); } }
+
+function displayPublishedBlogs(){
+  const blogList=document.getElementById('blogList'); blogList.innerHTML='';
+  const blogs=JSON.parse(localStorage.getItem('blogs'))||[];
+  blogs.forEach((blog,index)=>{
+    blogList.innerHTML+=`
+      <div class="blog-post">
+        <h3>${blog.title}</h3>
+        <p><strong>Author:</strong> ${blog.author}</p>
+        <p><em>Category: ${blog.category}</em></p>
+        <p>${blog.content}</p>
+        <div class="action-buttons">
+          <button class="like-btn" onclick="likeBlog(${index})">❤️ Like (${blog.likes})</button>
+          <button class="share-btn" onclick="shareBlog(${JSON.stringify(blog)})">🔗 Share</button>
+          <button class="edit-btn" onclick="editBlog(${index})">✏️ Edit</button>
+          <button class="delete-btn" onclick="deleteBlog(${index})">🗑 Delete</button>
+        </div>
+      </div>`;
+  });
+}
+document.addEventListener('DOMContentLoaded',displayPublishedBlogs);
+window.onclick=function(e){if(e.target==document.getElementById('blogModal')) closeModal();}
+</script>
+
+</body>
+</html>
